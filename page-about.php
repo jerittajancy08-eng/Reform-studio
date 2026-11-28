@@ -1,0 +1,6 @@
+<?php
+/** About page template; create a page with slug "about". */
+get_header(); ?>
+<main class="site-main"><section class="reform-inner-hero"><div class="reform-wrap"><span class="reform-kicker">A little about us</span><h1 class="reform-display">Built on curiosity.<br><span class="accent">Driven by change.</span></h1><p class="reform-lead">REFORM Studio exists for people who believe better ideas deserve better execution.</p></div></section>
+<section class="reform-section"><div class="reform-wrap reform-content-panel"><span class="reform-number">OUR POINT OF VIEW</span><h2 class="reform-heading">Technology is a tool.<br><span class="accent">Positive change is the goal.</span></h2><p>We are a digital innovation studio exploring the space where design, software and intelligent automation meet. Our work starts by understanding people and the problems they face. From there, we shape practical digital experiences that are clear, useful and built to grow.</p><p>We value thoughtful design, responsible technology, continuous learning and details that make a real difference. Whether the challenge is a website, a digital product or a smarter workflow, our approach stays the same: listen carefully, build purposefully and keep improving.</p></div></section></main>
+<?php get_footer(); ?>

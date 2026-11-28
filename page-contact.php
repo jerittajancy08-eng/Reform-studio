@@ -1,0 +1,6 @@
+<?php
+/** Contact page template; create a page with slug "contact". */
+get_header(); ?>
+<main class="site-main"><section class="reform-inner-hero"><div class="reform-wrap"><span class="reform-kicker">Let's make something meaningful</span><h1 class="reform-display">Every great idea<br>starts with <span class="accent">hello.</span></h1><p class="reform-lead">Have a project, a question or a collaboration in mind? We'd love to hear what you're thinking.</p></div></section>
+<section class="reform-section"><div class="reform-wrap reform-contact-grid"><div class="reform-contact-card"><span class="reform-number">01 / PROJECT ENQUIRIES</span><h3>Tell us what you want to build.</h3><p>Share the challenge you're working on and the kind of outcome you're aiming for.</p><a href="mailto:hello@reformstudio.example">hello@reformstudio.example ↗</a></div><div class="reform-contact-card"><span class="reform-number">02 / COLLABORATIONS</span><h3>Good work happens together.</h3><p>Interested in partnering, sharing an idea or exploring a collaboration? Start a conversation.</p><a href="mailto:hello@reformstudio.example?subject=Collaboration%20with%20REFORM%20Studio">Discuss a collaboration ↗</a></div></div></section></main>
+<?php get_footer(); ?>
