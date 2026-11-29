@@ -10,10 +10,9 @@ get_header();
 <!-- HERO -->
 <section class="reform-hero">
     <div class="reform-wrap">
-
         <div class="reform-hero-layout">
 
-            <div class="reform-hero-content">
+            <div class="reform-hero-content reveal">
 
                 <span class="reform-kicker">
                     Independent Digital Innovation Studio
@@ -43,7 +42,7 @@ get_header();
 
             </div>
 
-            <div class="reform-hero-visual">
+            <div class="reform-hero-visual reveal">
 
                 <img
                     src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
@@ -64,7 +63,6 @@ get_header();
             </div>
 
         </div>
-
     </div>
 </section>
 
@@ -83,7 +81,7 @@ get_header();
 
     <div class="reform-wrap reform-about-grid">
 
-        <div class="reform-about-visual">
+        <div class="reform-about-visual reveal">
 
             <img
                 src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85"
@@ -152,7 +150,6 @@ get_header();
 
         </div>
 
-
         <div class="reform-card-grid">
 
             <article class="reform-card">
@@ -178,7 +175,6 @@ get_header();
 
             </article>
 
-
             <article class="reform-card">
 
                 <div class="reform-service-image">
@@ -201,7 +197,6 @@ get_header();
                 </p>
 
             </article>
-
 
             <article class="reform-card">
 
@@ -257,10 +252,9 @@ get_header();
 
         </div>
 
-
         <div class="reform-project-grid">
 
-            <article class="reform-project-card">
+            <article class="reform-project-card reveal">
 
                 <div class="reform-project-image">
                     <img
@@ -278,8 +272,7 @@ get_header();
 
             </article>
 
-
-            <article class="reform-project-card">
+            <article class="reform-project-card reveal">
 
                 <div class="reform-project-image">
                     <img
@@ -353,6 +346,95 @@ get_header();
 </section>
 
 
+<!-- FAQ -->
+<section class="reform-section reform-faq reveal" id="faq">
+
+    <div class="reform-wrap">
+
+        <span class="reform-number">05 / QUESTIONS &amp; ANSWERS</span>
+
+        <h2 class="reform-heading">
+            A few things<br>
+            <span class="accent">worth knowing.</span>
+        </h2>
+
+        <div class="reform-faq-list">
+
+            <div class="reform-faq-item">
+
+                <button class="reform-faq-question" type="button" aria-expanded="false">
+                    <span>What does REFORM Studio do?</span>
+                    <span class="reform-faq-icon" aria-hidden="true">+</span>
+                </button>
+
+                <div class="reform-faq-answer" hidden>
+                    <p>
+                        We explore digital experiences, AI-powered
+                        automation and product engineering to turn
+                        ideas into practical solutions.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="reform-faq-item">
+
+                <button class="reform-faq-question" type="button" aria-expanded="false">
+                    <span>What kind of projects do you work on?</span>
+                    <span class="reform-faq-icon" aria-hidden="true">+</span>
+                </button>
+
+                <div class="reform-faq-answer" hidden>
+                    <p>
+                        Our interests include websites, digital products,
+                        intelligent systems and workflow automation.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="reform-faq-item">
+
+                <button class="reform-faq-question" type="button" aria-expanded="false">
+                    <span>How does a project begin?</span>
+                    <span class="reform-faq-icon" aria-hidden="true">+</span>
+                </button>
+
+                <div class="reform-faq-answer" hidden>
+                    <p>
+                        Every project begins with a conversation
+                        to understand the idea, goals and challenges.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="reform-faq-item">
+
+                <button class="reform-faq-question" type="button" aria-expanded="false">
+                    <span>How can I contact REFORM Studio?</span>
+                    <span class="reform-faq-icon" aria-hidden="true">+</span>
+                </button>
+
+                <div class="reform-faq-answer" hidden>
+                    <p>
+                        Use the Start a Conversation button
+                        to open our enquiry form.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
 <!-- CONTACT -->
 <section class="reform-section reform-contact">
 
@@ -374,18 +456,76 @@ get_header();
                 Tell us what you're imagining.
             </p>
 
-            <a
-                class="reform-button"
-                href="<?php echo esc_url(home_url('/contact/')); ?>"
-            >
+            <button class="reform-button" type="button" data-modal-open>
                 Start a conversation <span>↗</span>
-            </a>
+            </button>
 
         </div>
 
     </div>
 
 </section>
+
+
+<!-- ENQUIRY MODAL -->
+<dialog class="reform-modal" id="reformModal" aria-labelledby="modalTitle">
+
+    <div class="reform-modal-content">
+
+        <button
+            class="reform-modal-close"
+            type="button"
+            data-modal-close
+            aria-label="Close dialog"
+        >
+            &times;
+        </button>
+
+        <span class="reform-number">LET'S CONNECT</span>
+
+        <h2 id="modalTitle" class="reform-heading">
+            Tell us your <span class="accent">idea.</span>
+        </h2>
+
+        <form id="reformEnquiryForm">
+
+            <label for="reformName">Your name</label>
+            <input
+                type="text"
+                id="reformName"
+                name="name"
+                autocomplete="name"
+                required
+            >
+
+            <label for="reformEmail">Email address</label>
+            <input
+                type="email"
+                id="reformEmail"
+                name="email"
+                autocomplete="email"
+                required
+            >
+
+            <label for="reformMessage">Tell us about your idea</label>
+            <textarea
+                id="reformMessage"
+                name="message"
+                rows="4"
+                required
+            ></textarea>
+
+            <button type="submit" class="reform-button">
+                Send enquiry <span aria-hidden="true">↗</span>
+            </button>
+
+            <p id="reformFormStatus" role="status" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+
+</dialog>
 
 </main>
 

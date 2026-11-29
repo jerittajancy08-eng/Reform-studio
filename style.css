@@ -1204,3 +1204,264 @@ a:hover {
 #ast-scroll-top:hover {
     background: #302019 !important;
 }
+/* =========================================
+   WS-3: JAVASCRIPT INTERACTIVITY
+========================================= */
+
+
+/* =========================================
+   1. SCROLL REVEAL ANIMATIONS
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   2. FAQ ACCORDION
+========================================= */
+
+.reform-faq {
+    background: var(--cream);
+}
+
+.reform-faq-list {
+    max-width: 900px;
+    margin: 45px auto 0;
+    border-top: 1px solid var(--line);
+}
+
+.reform-faq-item {
+    border-bottom: 1px solid var(--line);
+}
+
+.reform-faq-question {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 5px;
+    background: transparent;
+    border: none;
+    color: var(--chocolate);
+    text-align: left;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.reform-faq-question:hover {
+    color: var(--orange);
+}
+
+.reform-faq-question:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+}
+
+.reform-faq-question::after {
+    content: "+";
+    flex-shrink: 0;
+    color: var(--orange);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 28px;
+    transition: transform 0.3s ease;
+}
+
+.reform-faq-item.active .reform-faq-question::after {
+    content: "−";
+}
+
+.reform-faq-answer {
+    padding: 0 45px 24px 5px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.reform-faq-answer p {
+    margin: 0;
+}
+
+.reform-faq-answer[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   3. ENQUIRY MODAL
+========================================= */
+
+#reformModal {
+    width: min(560px, calc(100% - 32px));
+    max-width: none;
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: none;
+    border-radius: 3px;
+    background: var(--ivory);
+    color: var(--chocolate);
+}
+
+#reformModal::backdrop {
+    background: rgba(24, 14, 10, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+.reform-modal-content {
+    position: relative;
+    padding: 42px;
+}
+
+.reform-modal-content h2 {
+    margin: 12px 0 15px;
+    color: var(--chocolate);
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.reform-modal-content p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.reform-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--chocolate);
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.reform-modal-close:hover {
+    background: var(--chocolate);
+    color: var(--ivory);
+}
+
+#reformEnquiryForm {
+    margin-top: 25px;
+}
+
+#reformEnquiryForm label {
+    display: block;
+    margin: 18px 0 7px;
+    color: var(--chocolate);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+#reformEnquiryForm input,
+#reformEnquiryForm textarea {
+    width: 100%;
+    padding: 13px 14px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--chocolate);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+}
+
+#reformEnquiryForm textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#reformEnquiryForm input:focus,
+#reformEnquiryForm textarea:focus {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+    border-color: var(--orange);
+}
+
+#reformEnquiryForm button[type="submit"] {
+    margin-top: 22px;
+    cursor: pointer;
+}
+
+#reformFormStatus {
+    margin-top: 15px;
+    color: var(--orange);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   4. ACCESSIBILITY & REDUCED MOTION
+========================================= */
+
+.reform-button:focus-visible,
+.reform-modal-close:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+}
+
+
+/* =========================================
+   5. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .reform-faq-question {
+        font-size: 18px;
+        padding: 21px 3px;
+    }
+
+    .reform-faq-answer {
+        padding-right: 15px;
+        font-size: 14px;
+    }
+
+    .reform-modal-content {
+        padding: 35px 24px;
+    }
+
+    .reform-modal-content h2 {
+        font-size: 30px;
+    }
+
+}
