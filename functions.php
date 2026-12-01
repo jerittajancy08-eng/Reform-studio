@@ -89,3 +89,121 @@ function reform_studio_child_footer_note() {
     }
 }
 add_action( 'astra_footer_before', 'reform_studio_child_footer_note' );
+/** REFORM Studio - On-page SEO metadata. */
+
+/**
+ * Return SEO data for each main page.
+ */
+function reform_studio_seo_data() {
+
+    $data = array(
+        'title' => get_bloginfo( 'name' ),
+        'description' => 'REFORM Studio creates meaningful digital experiences through creative design, intelligent technology and thoughtful engineering for ambitious businesses.',
+        'url' => home_url( '/' ),
+        'image' => 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85'
+    );
+
+    if ( is_front_page() ) {
+
+        $data['title'] = 'REFORM Studio | Creative Design & Digital Experiences';
+        $data['url'] = home_url( '/' );
+
+    } elseif ( is_page( 'about' ) ) {
+
+        $data['title'] = 'About REFORM Studio | Our Creative Vision & Approach';
+        $data['description'] = 'Discover the vision behind REFORM Studio, an independent digital innovation studio combining creative design, intelligent technology and thoughtful engineering.';
+        $data['url'] = get_permalink();
+
+    } elseif ( is_page( 'contact' ) ) {
+
+        $data['title'] = 'Contact REFORM Studio | Start Your Creative Project';
+        $data['description'] = 'Have a project in mind? Contact REFORM Studio to discuss creative design, digital experiences and intelligent technology for your next big idea. Let\'s connect.';
+        $data['url'] = get_permalink();
+
+    } elseif ( is_post_type_archive( 'reform_project' ) ) {
+
+        $data['title'] = 'Creative Projects & Work | REFORM Studio Portfolio';
+        $data['description'] = 'Explore REFORM Studio\'s selected creative projects, featuring digital experiences, innovative design explorations and thoughtful technology solutions.';
+        $data['url'] = get_post_type_archive_link( 'reform_project' );
+
+    }
+
+    return $data;
+}
+
+
+/**
+ * Set unique SEO page titles.
+ */
+function reform_studio_seo_title( $title ) {
+
+    $seo = reform_studio_seo_data();
+
+    return $seo['title'];
+}
+add_filter( 'pre_get_document_title', 'reform_studio_seo_title', 20 );
+
+
+/**
+ * Output meta description, canonical URL and Open Graph tags.
+ */
+function reform_studio_seo_meta_tags() {
+
+    if ( is_admin() ) {
+        return;
+    }
+
+    $seo = reform_studio_seo_data();
+
+    echo "\n<!-- REFORM Studio SEO -->\n";
+
+    echo '<meta name="description" content="' . esc_attr( $seo['description'] ) . '">' . "\n";
+
+    echo '<link rel="canonical" href="' . esc_url( $seo['url'] ) . '">' . "\n";
+
+    echo '<meta property="og:title" content="' . esc_attr( $seo['title'] ) . '">' . "\n";
+
+    echo '<meta property="og:description" content="' . esc_attr( $seo['description'] ) . '">' . "\n";
+
+    echo '<meta property="og:image" content="' . esc_url( $seo['image'] ) . '">' . "\n";
+
+    echo '<meta property="og:url" content="' . esc_url( $seo['url'] ) . '">' . "\n";
+
+    echo '<meta property="og:type" content="website">' . "\n";
+
+    echo '<meta property="og:site_name" content="REFORM Studio">' . "\n";
+
+    echo '<meta property="og:locale" content="en_US">' . "\n";
+
+    echo "<!-- End REFORM Studio SEO -->\n";
+}
+add_action( 'wp_head', 'reform_studio_seo_meta_tags', 5 );
+
+
+/**
+ * Add Organization structured data using JSON-LD.
+ */
+function reform_studio_organization_schema() {
+
+    if ( is_admin() ) {
+        return;
+    }
+
+    $schema = array(
+        '@context' => 'https://schema.org',
+        '@type' => 'Organization',
+        'name' => 'REFORM Studio',
+        'url' => home_url( '/' ),
+        'description' => 'An independent digital innovation studio combining creative design, intelligent technology and thoughtful engineering.'
+    );
+
+    echo "\n<script type=\"application/ld+json\">\n";
+
+    echo wp_json_encode(
+        $schema,
+        JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT
+    );
+
+    echo "\n</script>\n";
+}
+add_action( 'wp_head', 'reform_studio_organization_schema', 6 );
